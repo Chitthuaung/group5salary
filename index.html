@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Group-5's Salary
+    </title>
+    <style>
+        body {
+            font-family: 'Pyidaungsu', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 15px;
+            background-color: #f9f9f9;
+            margin: 0;
+        }
+        /* ဖုန်းမျက်နှာပြင်အသေးများတွင် ဇယားကို ဘေးတိုက်ရွှေ့ကြည့်နိုင်ရန် */
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin-bottom: 20px;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            min-width: 900px; /* ဇယားပုံမပျက်စေရန် အနည်းဆုံး ရှိရမည့်အကျယ် */
+            border: 2px solid #000;
+        }
+        th, td {
+            border: 1px solid #000;
+            padding: 8px 4px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        /* ခေါင်းစဉ်ရောင်များ */
+        .header-green {
+            background-color: #5cb85c;
+            color: #000;
+        }
+        .header-light-green {
+            background-color: #90ee90;
+        }
+        .header-pink {
+            background-color: #ffe4e1;
+        }
+        /* လိုင်းတစ်လှည့်စီ အရောင်များ */
+        .row-orange {
+            background-color: #ffdab9;
+        }
+        .row-purple {
+            background-color: #e6e6fa;
+        }
+        /* စာသားအရောင်များ */
+        .text-blue {
+            color: #0000ff;
+            font-weight: bold;
+            width: 80px;
+            text-align: center;
+            font-size: 14px;
+        }
+        .text-red {
+            color: #ff0000;
+            font-weight: bold;
+        }
+        /* ခလုပ် Style */
+        .btn-calc {
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            width: 100%;
+            max-width: 200px;
+            display: block;
+        }
+        .btn-calc:hover {
+            background-color: #45a049;
+        }
+        input[type="number"] {
+            border: 1px solid #ccc;
+            padding: 4px;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="table-container">
+        <table style="width: auto; min-width: auto; margin-bottom: 20px;">
+            <tr>
+                <td class="header-light-green" style="text-align: left; width: 180px;">ကျောင်းပြန်သွင်းငွေ</td>
+                <td class="header-light-green" style="width: 100px;">
+                    <input type="number" id="input_P1" class="text-blue" value="2000" oninput="syncP1(this.value)">
+                </td>
+            </tr>
+            <tr>
+                <td class="header-pink" style="text-align: left;">တစ်ဦးချင်းပြန်သွင်းငွေ</td>
+                <td class="header-pink">
+                    <input type="number" id="input_R1" class="text-blue" value="300">
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <button class="btn-calc" onclick="calculateData()">တွက်ချက်မည်</button>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr class="header-green">
+                    <th style="width: 20%;">ကျောင်းအမည်</th>
+                    <th style="width: 12%;">ဝန်ထမ်း အရေအတွက်</th>
+                    <th style="width: 13%;">စုစုပေါင်းလစာ</th>
+                    <th style="width: 13%;">ကျောင်းပြန် သွင်းငွေ</th>
+                    <th style="width: 14%;">ဆရာ/မများ ပြန်သွင်းငွေ</th>
+                    <th style="width: 14%;">စုစုပေါင်း ပြန်သွင်းငွေ</th>
+                    <th style="width: 14%;">အသားတင်ငွေ</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="row-orange">
+                    <td>အ.မ.က - ခန္တော
+                    </td>
+                    <td><input type="number" id="A1" class="text-blue" value="6"></td>
+                    <td><input type="number" id="B1" class="text-blue" value="1803920"></td>
+                    <td><span id="P1_1" class="text-red">0</span></td>
+                    <td><span id="C1" class="text-red">0</span></td>
+                    <td><span id="D1" class="text-red">0</span></td>
+                    <td><span id="E1" class="text-red">0</span></td>
+                </tr>
+                <tr class="row-purple">
+                    <td>မူလွန် - သစ်သမီး</td>
+                    <td><input type="number" id="A2" class="text-blue" value="4"></td>
+                    <td><input type="number" id="B2" class="text-blue" value="1145200"></td>
+                    <td><span id="P1_2" class="text-red">0</span></td>
+                    <td><span id="C2" class="text-red">0</span></td>
+                    <td><span id="D2" class="text-red">0</span></td>
+                    <td><span id="E2" class="text-red">0</span></td>
+                </tr>
+                <tr class="row-orange">
+                    <td>အ.မ.က - မြစ်ဆုံ</td>
+                    <td><input type="number" id="A3" class="text-blue" value="5"></td>
+                    <td><input type="number" id="B3" class="text-blue" value="1537440"></td>
+                    <td><span id="P1_3" class="text-red">0</span></td>
+                    <td><span id="C3" class="text-red">0</span></td>
+                    <td><span id="D3" class="text-red">0</span></td>
+                    <td><span id="E3" class="text-red">0</span></td>
+                </tr>
+                <tr class="row-purple">
+                    <td>မူလွန် - ယုံတောင်
+</td>
+                    <td><input type="number" id="A4" class="text-blue" value="8"></td>
+                    <td><input type="number" id="B4" class="text-blue" value="2417680"></td>
+                    <td><span id="P1_4" class="text-red">0</span></td>
+                    <td><span id="C4" class="text-red">0</span></td>
+                    <td><span id="D4" class="text-red">0</span></td>
+                    <td><span id="E4" class="text-red">0</span></td>
+                </tr>
+                <tr class="row-orange">
+                    <td>အ.မ.က - တက်တောင်</td>
+                    <td><input type="number" id="A5" class="text-blue" value="6"></td>
+                    <td><input type="number" id="B5" class="text-blue" value="1805920"></td>
+                    <td><span id="P1_5" class="text-red">0</span></td>
+                    <td><span id="C5" class="text-red">0</span></td>
+                    <td><span id="D5" class="text-red">0</span></td>
+                    <td><span id="E5" class="text-red">0</span></td>
+                </tr>
+                <tr class="row-purple">
+                    <td>မူလွန် - ထီးလှိုင်</td>
+                    <td><input type="number" id="A6" class="text-blue" value="4"></td>
+                    <td><input type="number" id="B6" class="text-blue" value="1183040"></td>
+                    <td><span id="P1_6" class="text-red">0</span></td>
+                    <td><span id="C6" class="text-red">0</span></td>
+                    <td><span id="D6" class="text-red">0</span></td>
+                    <td><span id="E6" class="text-red">0</span></td>
+                </tr>
+                <tr class="row-orange">
+                    <td>မူလွန် -မြေတောင်</td>
+                    <td><input type="number" id="A7" class="text-blue" value="5"></td>
+                    <td><input type="number" id="B7" class="text-blue" value="1474400"></td>
+                    <td><span id="P1_7" class="text-red">0</span></td>
+                    <td><span id="C7" class="text-red">0</span></td>
+                    <td><span id="D7" class="text-red">0</span></td>
+                    <td><span id="E7" class="text-red">0</span></td>
+                </tr>
+                <tr class="row-purple">
+                    <td>အ.မ.က - စခန်းကြီး</td>
+                    <td><input type="number" id="A8" class="text-blue" value="4"></td>
+                    <td><input type="number" id="B8" class="text-blue" value="1173840"></td>
+                    <td><span id="P1_8" class="text-red">0</span></td>
+                    <td><span id="C8" class="text-red">0</span></td>
+                    <td><span id="D8" class="text-red">0</span></td>
+                    <td><span id="E8" class="text-red">0</span></td>
+                </tr>
+                <tr class="row-orange">
+                    <td>အ.မ.က -  ကညို့</td>
+                    <td><input type="number" id="A9" class="text-blue" value="4"></td>
+                    <td><input type="number" id="B9" class="text-blue" value="1220000"></td>
+                    <td><span id="P1_9" class="text-red">0</span></td>
+                    <td><span id="C9" class="text-red">0</span></td>
+                    <td><span id="D9" class="text-red">0</span></td>
+                    <td><span id="E9" class="text-red">0</span></td>
+                </tr>
+                <tr class="row-purple">
+                    <td>ဒေါ်ခင်ဆွေလှိုင်ဦး</td>
+                    <td><input type="number" id="A10" class="text-blue" value="1"></td>
+                    <td><input type="number" id="B10" class="text-blue" value="294400"></td>
+                    <td style="background-color: #e6e6fa;"></td>
+                    <td><span id="C10" class="text-red">0</span></td>
+                    <td><span id="D10" class="text-red">0</span></td>
+                    <td><span id="E10" class="text-red">0</span></td>
+                </tr>
+                <tr>
+                    <td>စုစုပေါင်း</td>
+                    <td><span id="Sum_A" class="text-red">0</span></td>
+                    <td><span id="Sum_B" class="text-red">0</span></td>
+                    <td><span id="Sum_P" class="text-red">0</span></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        function syncP1(val) {
+            let pValue = parseFloat(val) || 0;
+            for (let i = 1; i <= 9; i++) {
+                document.getElementById('P1_' + i).innerText = pValue;
+            }
+        }
+
+        function calculateData() {
+            let R1 = parseFloat(document.getElementById('input_R1').value) || 0;
+            let P1 = parseFloat(document.getElementById('input_P1').value) || 0;
+
+            let sumA = 0;
+            let sumB = 0;
+            let sumP = 0;
+
+            for (let i = 1; i <= 10; i++) {
+                let Ai = parseFloat(document.getElementById('A' + i).value) || 0;
+                let Bi = parseFloat(document.getElementById('B' + i).value) || 0;
+                
+                sumA += Ai;
+                sumB += Bi;
+
+                let Ci = R1 * Ai;
+                document.getElementById('C' + i).innerText = Ci;
+
+                let Di = 0;
+                if (i <= 9) {
+                    Di = P1 + Ci;
+                    sumP += P1;
+                } else {
+                    Di = Ci; 
+                }
+                document.getElementById('D' + i).innerText = Di;
+
+                let Ei = Bi - Di;
+                document.getElementById('E' + i).innerText = Ei;
+            }
+
+            document.getElementById('Sum_A').innerText = sumA;
+            document.getElementById('Sum_B').innerText = sumB;
+            document.getElementById('Sum_P').innerText = sumP;
+        }
+    </script>
+</body>
+</html>
